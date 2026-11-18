@@ -13,6 +13,7 @@
     ../../modules/nixos/bundle-ham-radio.nix
     ../../modules/nixos/bundle-workstation.nix
     ../../modules/nixos/service-wivrn.nix
+    ../../modules/nixos/service-mic-filter.nix
   ];
 
   networking.hostName = "sauron";
@@ -56,6 +57,12 @@
   };
 
   custom.wivrn.enable = true;
+
+  custom.mic-filter = {
+    enable = true;
+    source = "alsa_input.usb-Blue_Microphones_Yeti_Stereo_Microphone_REV8-00.analog-stereo";
+    description = "Yeti (filtered)";
+  };
 
   programs.coolercontrol.enable = true;
   bundles.workstation.enable = true;

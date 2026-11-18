@@ -45,7 +45,7 @@ modules/                            # Full module map + what each file does: doc
     desktop-hyprland.nix, desktop-noctalia.nix
     bundle-*.nix                      # 3d-printing, gaming, ham-radio, photography, wine, workstation, yg-work
     program-*.nix                     # mkrepo, mullvad, solidcraft, thunar, winboat, zen-browser, zsh
-    service-*.nix                     # backlight-permissions, bluetooth, darkproject-keyboard, kvm, lid-undock-hibernate, ollama, sunshine, moonlight, tailscale, wireguard-saruman, wivrn
+    service-*.nix                     # backlight-permissions, bluetooth, darkproject-keyboard, kvm, lid-undock-hibernate, mic-filter, ollama, sunshine, moonlight, tailscale, wireguard-saruman, wivrn
   home/                             # Home Manager modules, flat, imported only from hosts/*/home.nix
     common.nix                       # Pure HM boilerplate — unprefixed, stays at the home/ root
     ags-config/, noctalia-settings-seed.toml   # Flat sibling data owned by desktop-ags.nix / desktop-noctalia.nix
