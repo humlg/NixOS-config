@@ -197,7 +197,7 @@ Each file configures one program in detail. Most declare a `mkEnableOption` and 
 | File | What it does |
 |------|-------------|
 | `service-backlight-permissions.nix` (nixos) | Backlight write permissions (`custom.backlight-permissions.enable`). udev rules that `chgrp video` + `chmod g+w` `/sys/class/backlight/*/brightness`, so brightness control never depends on a resolvable logind session. saruman only (sauron has no sysfs backlight) — `docs/maintenance.md` #29. |
-| `service-ddc-brightness.nix` (nixos) | External monitor brightness over DDC/CI (`custom.ddc-brightness.enable`). `hardware.i2c.enable` (i2c-dev + `i2c` group), adds `david` to `i2c`, puts `ddcutil` on PATH so Noctalia's ddcutil brightness backend can drive external monitors (toggle it in Noctalia's settings, Services → Brightness). saruman only (iiyama PL2797H). |
+| `service-ddc-brightness.nix` (nixos) | External monitor brightness over DDC/CI (`custom.ddc-brightness.enable`). `hardware.i2c.enable` (i2c-dev + `i2c` group), adds `david` to `i2c`, puts `ddcutil` on PATH so Noctalia's ddcutil brightness backend can drive external monitors (`brightness.enable_ddcutil`, set in the Noctalia seed and live settings — without it the monitor is listed but gets no slider). saruman only (iiyama PL2797H). |
 | `service-bluetooth.nix` (nixos) | Bluetooth (`custom.bluetooth.enable`). Enables `services.bluetooth` and blueman. Pulled in by every host via `system-common.nix`. |
 | `service-kvm.nix` (nixos) | KVM/QEMU virtualisation: `libvirtd`, `virt-manager`, `virtiofsd`, SPICE USB redirection, default NAT network auto-start. |
 | `service-megacmd.nix` (home) | MEGAcmd cloud sync daemon. Declarative sync pairs (`local → remote`). Orphaned, see `docs/maintenance.md` #14. |

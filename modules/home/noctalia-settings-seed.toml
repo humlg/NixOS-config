@@ -37,6 +37,9 @@ warning_threshold = 15
     [battery.device."/org/freedesktop/UPower/devices/battery_hidpp_battery_0"]
     warning_threshold = 15
 
+[brightness]
+enable_ddcutil = true  # needs custom.ddc-brightness (saruman); harmless warning elsewhere
+
 [calendar]
 enabled = true
 
