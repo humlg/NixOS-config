@@ -154,7 +154,7 @@ Bundles aggregate related packages and their configs under a single toggle. They
 | `bundle-desktop-apps.nix` (home) | `bundles.desktop-apps.enable` | Common GUI apps: Discord, VS Code, Kate, Chromium, Spotify. Also binds Scroll Lock/F15 to Discord toggle mute (Hyprland GlobalShortcuts portal). |
 | `bundle-workstation.nix` (nixos) | `bundles.workstation.enable` | Desktop-workstation extras shared by sauron+saruman: colord, OpenRGB, Zen Browser, Mullvad, KDE Connect, Ollama, Moonlight, Sunshine, Noctalia. |
 | `bundle-workstation.nix` (home) | `bundles.workstation.enable` | Home-manager counterpart: SSH keys, VPN-bound Transmission, Jellyfin media player, `bundle-desktop-apps.nix`. |
-| `bundle-photography.nix` (nixos) | `bundles.photography.enable` | GIMP, Inkscape, Darktable, RawTherapee (custom overlay), gPhoto2. |
+| `bundle-photography.nix` (nixos) | `bundles.photography.enable` | GIMP, Inkscape, Darktable, RawTherapee (custom overlay), gPhoto2 (`programs.gphoto2` — libgphoto2 udev rules so gvfs/Thunar auto-mount PTP cameras). |
 | `bundle-3d-printing.nix` (nixos) | `bundles.3d-printing.enable` | PrusaSlicer, printrun. |
 | `bundle-gaming.nix` (nixos) | `bundles.gaming.enable` | Steam + gaming support packages. |
 | `bundle-wine.nix` (nixos) | `bundles.wine.enable` | Wine with 32-bit support. |
