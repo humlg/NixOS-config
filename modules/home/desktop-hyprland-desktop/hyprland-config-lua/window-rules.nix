@@ -60,4 +60,9 @@ ${silentAppRules}
     match  = { initial_title = "^Steam$" },
     center = true,
   })
+  -- Scrolling: open full-width so new windows add a column instead of halving these.
+  hl.window_rule({
+    match           = { initial_class = "^(zen|org\\.darktable\\.darktable)$" },
+    scrolling_width = 1.0,
+  })
 ''
