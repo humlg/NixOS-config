@@ -16,6 +16,7 @@ in
         kdePackages.kate
         chromium
         spotify
+        audacity
         megasync
         appimage-run
       ];
