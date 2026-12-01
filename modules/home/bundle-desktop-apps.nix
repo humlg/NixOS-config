@@ -17,6 +17,7 @@ in
         chromium
         spotify
         audacity
+        snapshot  # GNOME camera app — webcam via PipeWire + xdg-desktop-portal Camera
         megasync
         appimage-run
       ];
