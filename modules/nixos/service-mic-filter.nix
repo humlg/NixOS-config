@@ -107,6 +107,7 @@ in
             "node.passive" = true;
             "target.object" = cfg.source;
             "node.dont-fallback" = true;  # never silently grab another mic (or ourselves)
+            "node.linger" = true;  # wait for the mic to come back instead of being destroyed — docs/architecture.md
             "audio.channels" = 1;
             "audio.position" = [ "MONO" ];
           };
