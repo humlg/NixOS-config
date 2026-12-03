@@ -55,6 +55,9 @@ in
       kdePackages.ark
       gnome-disk-utility
 
+      # Webcam controls (V4L2: focus, exposure, white balance, ...)
+      cameractrls-gtk4
+
       # AppImage management
       gearlever
 

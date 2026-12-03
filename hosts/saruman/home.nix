@@ -80,7 +80,6 @@ in
   home.packages  = [
     pkgs.crosspipe
     pkgs.qemu
-    pkgs.cameractrls-gtk4
     pkgs.remmina
     pkgs.kdePackages.k3b
     pkgs.kdePackages.kdenlive
