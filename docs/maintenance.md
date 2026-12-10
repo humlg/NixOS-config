@@ -1454,6 +1454,22 @@ Last full scan: 2026-07-16.
   backlight devices, or the patch stops applying after a Noctalia update
   (regenerate it against the new `brightness_service.cpp`).
 
+### 36. TODO — Sauron: enable Noctalia's `hyprland` template in live settings (2026-12-10, open)
+- **Where:** sauron's `~/.local/state/noctalia/settings.toml` (GUI-owned, not in
+  the repo — the seed `modules/home/noctalia-settings-seed.toml` only applies on
+  first run).
+- **What:** The Hyprland active border now uses Noctalia's `primary`, read from
+  `~/.config/hypr/noctalia.lua` (`docs/architecture.md`, Noctalia section).
+  That file is only rendered when `"hyprland"` is in
+  `theme.templates.builtin_ids`. On saruman it was added by hand. Sauron's live
+  settings predate the change, so there the border keeps the wallust
+  `color12` fallback.
+- **To do:** after sauron's next rebuild, set
+  `builtin_ids = [ "gtk4", "hyprland", "qt" ]` in that file (or turn the
+  Hyprland template on in Noctalia's settings), then change the wallpaper and
+  confirm the border follows it.
+- **Removal condition:** done on sauron — delete this entry.
+
 ---
 
 ## Historical bodges (already resolved — kept here for context only)
