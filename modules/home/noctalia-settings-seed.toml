@@ -323,7 +323,7 @@ source = "wallpaper"
 wallpaper_scheme = "vibrant"
 
     [theme.templates]
-    builtin_ids = [ "gtk4", "qt" ]
+    builtin_ids = [ "gtk4", "hyprland", "qt" ]
 
 [wallpaper]
 edge_smoothness = 0.39999999105930328

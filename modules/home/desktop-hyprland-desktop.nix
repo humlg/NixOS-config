@@ -328,6 +328,13 @@ in
         -- ── Wallust colours (runtime-generated, loaded as Lua table) ────
         local wc = dofile(os.getenv("HOME") .. "/.cache/wallust/colors-hyprland.lua")
 
+        -- ── Noctalia colours (its "hyprland" template; nil until first render) ──
+        -- Literal require("noctalia") below keeps Noctalia's apply.sh from appending to this read-only file.
+        local nc = ${if cfg.useNoctalia then ''(function()
+          local ok, m = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/noctalia.lua")
+          return ok and m and m.colors or nil  -- not require("noctalia").apply_theme(): keep our inactive border
+        end)()'' else "nil"}
+
         ${luaVars}
         ${luaAutostart}
         ${luaInput}

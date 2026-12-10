@@ -7,14 +7,14 @@ let
 in
 ''
   -- ── Appearance ──────────────────────────────────────────────────
-  -- wc (wallust colors) is loaded before this fragment by the main config.
+  -- wc (wallust) and nc (Noctalia, may be nil) are loaded before this fragment by the main config.
   hl.config({
     general = {
       gaps_in          = 1,
       gaps_out         = 0,
       border_size      = 2,
       col = {
-        active_border   = "rgba(" .. wc.color12:lower() .. "ff)",
+        active_border   = nc and nc.primary or ("rgba(" .. wc.color12:lower() .. "ff)"),
         inactive_border = "rgba(595959aa)",
       },
       resize_on_border     = true,
