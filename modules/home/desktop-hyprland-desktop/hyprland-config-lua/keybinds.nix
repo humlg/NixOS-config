@@ -64,6 +64,7 @@ ${if scrolling then scrollingBinds else dwindleBinds}  hl.bind(mainMod .. " + F"
   hl.bind(mainMod .. " + SHIFT + F",   hl.dsp.exec_cmd(webBrowser .. " --private-window"))
   -- Matches hypridle.nix's lock_cmd branch so keybind and idle-triggered lock agree.
   hl.bind(mainMod .. " + L",           hl.dsp.exec_cmd(${if cfg.useNoctalia then ''"noctalia msg session lock"'' else "lockScreen"}))
+  hl.bind(mainMod .. " + SHIFT + L",   hl.dsp.exec_cmd("systemctl suspend"))  -- locks on sleep
   hl.bind(mainMod .. " + W",           hl.dsp.exec_cmd("${if cfg.useNoctalia then "noctalia msg panel-toggle wallpaper" else "waypaper"}"))
   hl.bind(mainMod .. " + N",           hl.dsp.exec_cmd("${if cfg.useNoctalia then "noctalia msg panel-toggle control-center" else "swaync-client -R && swaync-client -t"}"))
   hl.bind("ALT + TAB",                 hl.dsp.focus({ workspace = "previous" }))
