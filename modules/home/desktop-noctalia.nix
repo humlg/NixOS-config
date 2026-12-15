@@ -19,6 +19,8 @@ in
       settings.hooks.wallpaper_changed = ''wallust run -s "$NOCTALIA_WALLPAPER_PATH" && reload-desktop'';
       # Re-read ~/.config/hypr/noctalia.lua (active border) once templates are rendered — wallpaper_changed fires too early.
       settings.hooks.colors_changed = "hyprctl reload";
+      # Defaults layer — a value in the GUI-owned settings.toml still wins.
+      settings.lockscreen.transition = [ "crt" ];
     };
 
     # Binary Noctalia's screen_recorder plugin shells out to — plugin itself enabled via settings.toml.
