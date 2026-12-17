@@ -5,6 +5,10 @@ let
 in
 {
   config = lib.mkIf cfg.enable {
+    # Adopt the 26.05+ defaults: no Ruby/Python provider plugins are used.
+    programs.neovim.withRuby = false;
+    programs.neovim.withPython3 = false;
+
     programs.neovim.extraConfig = ''
       set expandtab
       set shiftwidth=2
