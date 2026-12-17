@@ -1470,6 +1470,25 @@ Last full scan: 2026-07-16.
   confirm the border follows it.
 - **Removal condition:** done on sauron — delete this entry.
 
+### 37. age "could be decrypted by a future quantum computer" warning on every activation (2026-12-17, accepted — no change)
+- **Where:** agenix decryption at activation (one warning per secret, 7 on
+  saruman); recipients in `secrets/secrets.nix`.
+- **What:** age 1.4.0 (arrived with a flake update) warns on every decrypt
+  of a file whose recipients are classic keys (`ssh-ed25519`/`X25519`). All
+  our secrets are encrypted to `ssh-ed25519` host + user keys. The binary has
+  no flag or env var to silence it.
+- **Why left as-is:** silencing it means re-encrypting every secret to
+  post-quantum `age1pq1…` recipients. age refuses to mix PQ and classic
+  recipients in one file, and SSH keys can't be PQ, so each host would need a
+  separately provisioned out-of-band age PQ identity (`age-keygen -pq`, wired
+  via `age.identityPaths`), plus a PQ user key for editing — new bootstrap
+  step, new way to lock a host out of its secrets. The threat (harvest-now,
+  decrypt-later of the committed `.age` files) was judged not worth it.
+- **Removal condition:** revisit if the repo goes public, a secret needs
+  long-term confidentiality, or agenix/OpenSSH gain native PQ key support
+  that removes the extra-identity bootstrap. Then migrate all secrets at once
+  and update `docs/secrets.md`.
+
 ---
 
 ## Historical bodges (already resolved — kept here for context only)
