@@ -23,6 +23,7 @@
     shellAliases = {
       rebuild      = "sudo nixos-rebuild switch --flake /home/david/repos/nixos-config#$(hostname)";
       rebuild-test = "sudo nixos-rebuild test --flake /home/david/repos/nixos-config#$(hostname)";
+      al           = "sl";  # typo-guard for oh-my-zsh's `la`, by request
     };
   };
 }

@@ -12,6 +12,7 @@
     curl
     htop
     openvpn
+    sl
   ];
 
   services.udisks2.enable = true;
